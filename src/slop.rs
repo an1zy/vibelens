@@ -283,7 +283,7 @@ fn scan_line_rules(
         });
     }
 
-    // 3. Placeholders & LLM stubs
+    // 3. Unfinished stubs and macros
     let stub_re = STUB_RE.get_or_init(|| {
         Regex::new(r"(?i)(todo!\(|unimplemented!\(|NotImplementedError|TODO:\s*(implement|fix|add|replace)|FIXME:\s*|placeholder|mock\s+implementation)").unwrap()
     });
@@ -313,7 +313,7 @@ fn scan_line_rules(
         });
     }
 
-    // 5. Rust .unwrap() in non-test code
+    // 5. Non-test panic unwraps in Rust
     if file.ends_with(".rs") && !is_test && trimmed.contains(".unwrap()") && !trimmed.starts_with("//") {
         out.push(SlopFinding {
             rule: "panic-unwrap".to_string(),

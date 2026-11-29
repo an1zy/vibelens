@@ -198,7 +198,6 @@ fn extract_python_symbols(path: &str, lines: &[&str], is_test_file: bool) -> Vec
                 break;
             }
         }
-        // Trim trailing blank lines
         while end_line > start_line && lines.get(end_line - 1).is_some_and(|l| l.trim().is_empty())
         {
             end_line -= 1;
@@ -241,7 +240,6 @@ fn extract_brace_symbols(
 
         if let Some((name, kind, is_exported)) = match_brace_decl(trimmed, lang, is_test_file, idx, lines)
         {
-            // Find matching closing brace starting from this line
             let end_line = find_closing_brace_line(lines, idx);
             symbols.push(CodeSymbol {
                 id: format!("{path}::{name}:{line_no}"),
